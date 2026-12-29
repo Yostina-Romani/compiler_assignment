@@ -1,0 +1,6 @@
+bison -d minicool.y
+flex minicool.l
+gcc -o parser minicool.tab.c lex.yy.c -lm
+./parser good.cl > out.txt
+diff out.txt good_expected.txt
+./parser err1.cl

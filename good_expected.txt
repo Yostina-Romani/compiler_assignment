@@ -1,0 +1,216 @@
+VAR x
+VAR total
+  OP +
+    NUM 3
+    OP *
+      NUM 4
+      NUM 2
+VAR i
+VAR j
+ASSIGN x
+  OP +
+    STR "a"
+    STR "b"
+PRINT
+  ID x
+ASSIGN x
+  BOOL true
+PRINT
+  ID x
+ASSIGN x
+  BOOL false
+PRINT
+  ID x
+PRINT
+  OP /
+    NUM 7
+    NUM 2
+PRINT
+  OP %
+    NUM 7
+    NUM 2
+PRINT
+  OP *
+    NEG
+      NUM 2
+    NUM 3
+PRINT
+  OP +
+    NUM 1
+    OP *
+      NUM 2
+      NUM 3
+PRINT
+  OP -
+    OP -
+      NUM 10
+      NUM 4
+    NUM 3
+PRINT
+  OP *
+    OP +
+      NUM 1
+      NUM 2
+    NUM 3
+PRINT
+  OP <
+    NUM 1
+    NUM 2
+PRINT
+  OP <=
+    NUM 1
+    NUM 2
+PRINT
+  OP >
+    NUM 1
+    NUM 2
+PRINT
+  OP >=
+    NUM 1
+    NUM 2
+PRINT
+  OP ==
+    NUM 1
+    NUM 2
+PRINT
+  OP !=
+    NUM 1
+    NUM 2
+FOR
+  INIT
+    ASSIGN i
+      NUM 0
+  COND
+    OP <
+      ID i
+      NUM 3
+  STEP
+    ASSIGN i
+      OP +
+        ID i
+        NUM 1
+  BODY
+    ASSIGN total
+      OP -
+        ID total
+        ID i
+IF
+  COND
+    OP >
+      ID total
+      NUM 10
+  THEN
+    PRINT
+      STR "big"
+  ELSE
+    PRINT
+      NEG
+        ID total
+FOR
+  INIT
+    ASSIGN i
+      NUM 1
+  COND
+    OP <=
+      ID i
+      NUM 3
+  STEP
+    ASSIGN i
+      OP +
+        ID i
+        NUM 1
+  BODY
+    FOR
+      INIT
+        ASSIGN j
+          NUM 1
+      COND
+        OP <=
+          ID j
+          NUM 3
+      STEP
+        ASSIGN j
+          OP +
+            ID j
+            NUM 1
+      BODY
+        IF
+          COND
+            OP ==
+              ID i
+              ID j
+          THEN
+            PRINT
+              OP *
+                ID i
+                ID j
+FOR
+  INIT
+    ASSIGN i
+      NUM 5
+  COND
+    OP <
+      ID i
+      NUM 0
+  STEP
+    ASSIGN i
+      OP +
+        ID i
+        NUM 1
+  BODY
+    PRINT
+      STR "never"
+FOR
+  INIT
+    ASSIGN i
+      NUM 0
+  COND
+    OP <
+      ID i
+      NUM 2
+  STEP
+    ASSIGN i
+      OP +
+        ID i
+        NUM 1
+  BODY
+IF
+  COND
+    ID x
+  THEN
+IF
+  COND
+    ID x
+  THEN
+  ELSE
+BLOCK
+BLOCK
+  VAR t
+    OP /
+      OP -
+        ID total
+        NUM 1
+      NUM 2
+  PRINT
+    ID t
+---
+ab
+1
+0
+3.5
+1
+-6
+7
+3
+9
+1
+1
+0
+0
+0
+1
+-8
+1
+4
+9
+3.5
